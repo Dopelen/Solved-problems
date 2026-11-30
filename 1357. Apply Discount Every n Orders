@@ -1,0 +1,24 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(p) complexity by time and  O(p) by space.
+
+A simple task - I wouldn’t even call it medium.
+You just keep key-value pairs in a dictionary, iterate through them, and apply the values ​​using a global counter.
+The only part that might be tricky is if you haven’t worked with classes before.
+"""
+
+class Cashier:
+
+    def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+        self.id_to_price = {products[i]: prices[i] for i in range(len(products))}
+        self.discount = (100 - discount)/100
+        self.total_counter = n
+        self.cur_counter = n
+
+    def getBill(self, product: list[int], amount: list[int]) -> float:
+        self.cur_counter -= 1
+        if self.cur_counter == 0:
+            discount = self.discount
+            self.cur_counter = self.total_counter
+        else:
+            discount = 1
+        return round(sum((self.id_to_price[prod_id] * am for prod_id, am in zip(product, amount))) * discount, 5)
