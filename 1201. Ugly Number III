@@ -1,0 +1,28 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(log(n)) complexity by time and  O(log(n)) by space.
+
+A tough problem. 
+Binary search isn't an issue, but the inclusion-exclusion principle is something new to me. 
+You really have to sit down, construct an equation, and then verify it.
+Although it’s not overly complex in itself, it’s still more challenging than the average problem.
+"""
+
+# https://leetcode.com/problems/ugly-number-iii/editorial/?envType=daily-question&envId=2026-12-01
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+        lab = math.lcm(a, b)
+        lac = math.lcm(a, c)
+        lbc = math.lcm(b, c)
+        labc = math.lcm(lab, c)
+
+        def countUgly(x: int) -> int:
+            return (x // a + x // b + x // c - x // lab - x // lac - x // lbc + x // labc)
+
+        lo, hi = 1, 2 * 10**9
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if countUgly(mid) >= n:
+                hi = mid
+            else:
+                lo = mid + 1
+        return lo
