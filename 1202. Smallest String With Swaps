@@ -1,0 +1,46 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(n * log(n) + m) complexity by time and   O(n * log(n) + m) by space.
+
+A pleasant task. 
+It’s clear what needs to be done; 
+all that remains is to write it up nicely. 
+We construct "trees" by traversing connected indices, and then place the sorted characters into their corresponding sorted positions.
+I wrote it quite quickly, then spent some time thinking about how to implement the sorting in a more elegant way.
+
+You can solve it through DSU, it will be faster, but more difficult to write.
+"""
+
+# Initial solution
+class Solution:
+    def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
+        size = len(s)
+        adj_list = defaultdict(list)
+        answer = ["" for _ in range(size)]
+
+        for u, v in pairs:
+            adj_list[u].append(v)
+            adj_list[v].append(u)
+
+        def sort_cluster(idx):
+            process = [idx]
+            cluster = set()
+            while process:
+                cur_elem = process.pop()
+                if cur_elem in cluster:
+                    continue
+                cluster.add(cur_elem)
+                process.extend(adj_list[cur_elem])
+            all_symbols = sorted([s[i] for i in cluster])
+            cluster = sorted(list(cluster))
+            for i, symbol in zip(cluster, all_symbols):
+                answer[i] = symbol
+
+
+        for i in range(size):
+            if answer[i] == '':
+                if i in adj_list:
+                    sort_cluster(i)
+                else:
+                    answer[i] = s[i]
+
+        return "".join(answer)
