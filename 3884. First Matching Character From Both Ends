@@ -1,0 +1,17 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(n) complexity by time and O(n) by space.
+
+One of the first solutions I looked at on LeetCode featured a "mirror" array traversal trick using the bitwise NOT operator; 
+in Python, this fits perfectly with how indexing works `i` and `~i` are symmetrical. 
+Back then, I didn’t know the language well and assumed it was a special syntax designed specifically for problems like this, 
+but it turned out to be just the bitwise "NOT" operator. 
+
+Every time I use this trick, it brings me a little bit of joy.
+"""
+
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        for i in range(len(s)):
+            if s[i] == s[~i]:
+                return i
+        return -1
