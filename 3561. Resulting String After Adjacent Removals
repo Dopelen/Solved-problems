@@ -1,0 +1,16 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(n) complexity by time and O(n) by space.
+
+The fact that we need to trim the leftmost characters significantly simplifies the task and points us toward a solution. 
+We simply need to maintain a stack, pushing the latest character from the left portion onto it, and popping from it as soon as a matching character appears on the right.
+"""
+
+class Solution:
+    def resultingString(self, s: str) -> str:
+        left_side = []
+        for elem in s:
+            if left_side and abs(ord(left_side[-1]) - ord(elem)) in [1, 25]:
+                    left_side.pop()
+            else:
+                left_side.append(elem)
+        return "".join(left_side)
