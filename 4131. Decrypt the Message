@@ -1,0 +1,25 @@
+#!/usr/bin/python
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+The task is simple, but I didn’t manage to get the shifts right on the first try; 
+I spent about 20 minutes stuck, trying to come up with a proper formula in my head for calculating ASCII values.
+"""
+
+class Solution:
+    def decryptMessage(self, s: str) -> str:
+
+        def decrypt(token):
+            message = []
+            code, shift = token.split('#')
+            shift = int(shift) % 26
+            for symbol in code:
+                ord_id = ord(symbol) - 97
+                shifted_symbol = chr(ord(symbol) - shift) if ord_id >= shift else chr(122 - (shift - (ord_id + 1)))
+                message.append(shifted_symbol)
+            return ''.join(message)
+
+        return " ".join([decrypt(tok) for tok in s.split(" ")])
+
+# smart var
+# [(ord(x) - 97 - shift) % 26 for x in s]
