@@ -1,0 +1,73 @@
+#!/usr/bin/python
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+I immediately figured out how to write a solution, but it was so incredibly clunky that I spent the entire 20 minutes with an annoying, 
+nagging feeling that it could have been written much more simply. 
+But since I couldn't come up with a better way, I just had to suffer through it.
+
+Actually, we can use a greedy approach - it’s always better to place the feeder as far to the right as possible, 
+because that might potentially reduce the cost for the next hamster. 
+We could probably just jump forward in 3 - element chunks whenever we encounter a hamster; 
+we check if we can form a pattern like `H..` or `H.H` - if so, we jump ahead by 3, and if not, we return -1. 
+That would be simpler and faster.
+The problem is that you’d then have to handle the last piece separately, which isn’t very elegant.
+"""
+
+# refactored version
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        size, idx, ans = len(hamsters), 0, 0
+        while idx < size:
+            if hamsters[idx] == 'H':
+                if idx + 1 < size and hamsters[idx + 1] == '.':
+                    ans += 1
+                    idx += 3
+                elif idx and hamsters[idx - 1] == '.':
+                    ans += 1
+                    idx += 1
+                else:
+                    return -1
+            else:
+                idx += 1
+        return ans
+
+
+# Initial solution
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        food_buckets = 0
+        food_before = False
+        size = len(hamsters)
+        idx = 0
+        while idx < size:
+            if hamsters[idx] == 'H':
+                if food_before:
+                    food_before = False
+                    idx += 1
+                    continue
+                can_place_left = (idx != 0) and (hamsters[idx - 1] == '.')
+                can_place_right = (idx + 1 < size) and (hamsters[idx + 1] == '.')
+                if can_place_right or can_place_left:
+                    food_buckets += 1
+                    if can_place_right:
+                        idx += 1
+                        food_before = True
+                else:
+                    return -1
+            else:
+                food_before = False
+            idx += 1
+        return food_buckets
+
+# Cool version
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        return (
+            -1
+            if "HHH" in hamsters
+            or hamsters.endswith("HH")
+            or hamsters.startswith("HH")
+            or hamsters == "H"
+            else hamsters.count("H") - hamsters.count("H.H")
+        )
