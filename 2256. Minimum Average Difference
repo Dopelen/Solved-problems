@@ -1,0 +1,22 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+It’s solved by iterating along a line; calculating the averages at each step using a pointer isn't very costly.
+I spent more time thinking about how to handle a zero in the denominator than I did on actually solving the problem.
+"""
+
+class Solution:
+    def minimumAverageDifference(self, nums: list[int]) -> int:
+        size = right_size = len(nums)
+        prefix, suffix = 0, sum(nums)
+        min_dif = min_dif_idx = math.inf
+
+        for i in range(size):
+            prefix += nums[i]
+            suffix -= nums[i]
+            right_size -= 1
+            dif = abs((suffix // max(1, right_size)) - (prefix // (size - right_size)))
+            if dif < min_dif:
+                min_dif = dif
+                min_dif_idx = i
+        return min_dif_idx
