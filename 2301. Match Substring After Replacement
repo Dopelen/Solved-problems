@@ -1,0 +1,74 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n * m) complexity by time and O(n * m).
+
+The code isn’t the most optimal, but it’s a tricky problem, so I’m quite pleased with myself!
+Since we’re only allowed to change a character once, there’s no need for any graph traversal. 
+The constraints on the alphabet size and string lengths are also quite small, 
+so I constructed a matrix that makes it easy to check whether a string can be modified, and then used a greedy approach to evaluate all the strings.
+"""
+
+# After refactoring
+class Solution:
+    def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
+        allow = {}
+        for a, b in mappings:
+            allow.setdefault(a, set()).add(b)
+        size_s, size_sub = len(s), len(sub)
+
+        for i in range(size_s - size_sub + 1):
+            for j, sc in enumerate(s[i:i+size_sub]):
+                if sc != sub[j] and sc not in allow.get(sub[j], ()):
+                    break
+            else:
+                return True
+        return False
+
+# Initial solution
+class Solution:
+    def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
+        # 0-10 digits, 10 - 35 uppercase, 35 - 60 lowercase
+        size_substring = len(sub)
+        size_s = len(s)
+        map_matrix = [[False] * 60 for _ in range(60)]
+        for old, new in mappings:
+            pos_old = int(old) if old.isdigit() else ord(old) - 55 if old.isupper() else ord(old) - 63
+            pos_new = int(new) if new.isdigit() else ord(new) - 55 if new.isupper() else ord(new) - 63
+            map_matrix[pos_old][pos_new] = True
+
+        def check_substring(idx):
+            for sub_idx, s_idx in enumerate(range(idx, idx + size_substring)):
+                if s[s_idx] == sub[sub_idx]:
+                    continue
+                pos_s = int(s[s_idx]) if s[s_idx].isdigit() else ord(s[s_idx]) - 55 if s[s_idx].isupper() else ord(s[s_idx]) - 63
+                pos_sub = int(sub[sub_idx]) if sub[sub_idx].isdigit() else ord(sub[sub_idx]) - 55 if sub[sub_idx].isupper() else ord(sub[sub_idx]) - 63
+                if not map_matrix[pos_sub][pos_s]:
+                    return False
+            return True
+
+        for i in range(size_s - size_substring + 1):
+            if check_substring(i):
+                return True
+        return False
+
+
+# Smart one with bit mask
+class Solution:
+    def matchReplacement(self, s, sub, mappings):
+        pos = {}
+        for i, c in enumerate(s):
+            pos[c] = pos.get(c, 0) | (1 << i)
+        allow = {}
+        for a, b in mappings:
+            allow.setdefault(a, set()).add(b)
+        cache = {}
+        res = (1 << len(s)) - 1
+        for j, c in enumerate(sub):
+            if c not in cache:
+                m = pos.get(c, 0)
+                for b in allow.get(c, ()):
+                    m |= pos.get(b, 0)
+                cache[c] = m
+            res &= cache[c] >> j
+            if not res:
+                return False
+        return res != 0
