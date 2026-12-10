@@ -1,0 +1,14 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+A simple problem after yesterday’s tough one - a well-deserved rest! 
+Though I still have Advent of Code left to solve...
+"""
+
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        int_to_pos = {val: idx for idx, val in enumerate(nums)}
+        for u, v in operations:
+            nums[int_to_pos[u]] = v
+            int_to_pos[v] = int_to_pos[u]
+        return nums
