@@ -1,0 +1,40 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n + m) complexity by time and O(n + m).
+
+It might seem like a greedy approach could work, but given the constraints (10^5) and an acceptance rate of 20%, I immediately suspected something was off.
+The core issue is that a greedy assignment might skip a segment that is actually critical to finding the solution.
+Suppose we need to form the string `abcdefg`, and our source string is `abddefgc`.
+If we greedily search for the next matching character, we won't find a solution; 
+however, if we replace one of the `d`s with a `c`, we can succeed. 
+
+Reght solution:
+We constructing suffix-based matching positions (greedily from right to left) and, for each index i, 
+verifying that the prefix s[0..i-1] fits into t strictly before the position suf[i+1], thereby leaving an open slot for the replaced character s[i].
+"""
+
+# https://leetcode.com/problems/subsequence-after-one-replacement/editorial/?envType=daily-question&envId=2026-12-11
+class Solution:
+    def canMakeSubsequence(self, s: str, t: str) -> bool:
+        size_s, size_t = len(s), len(t)
+        suf = [-math.inf] * size_s
+        j = size_t - 1
+        for i in range(size_s - 1, -1, -1):
+            while j >= 0 and t[j] != s[i]:
+                j -= 1
+            if j < 0:
+                break
+            suf[i] = j
+            j -= 1
+
+        last = -1
+        for i in range(size_s):
+            right = suf[i + 1] if i + 1 < size_s else size_t
+            if last + 1 < right:
+                return True
+            k = last + 1
+            while k < size_t and t[k] != s[i]:
+                k += 1
+            if k == size_t:
+                break
+            last = k
+        return False
