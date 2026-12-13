@@ -1,0 +1,35 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+We need to determine which option is more advantageous: zeroing out an entire subtree or just a single node. Dynamic programming immediately comes to mind.
+"""
+
+class Solution:
+    def maxScore(self, parent: list[int], op: list[int], score: list[int]) -> int:
+        size = len(parent)
+        children = [[] for _ in range(size)]
+        for i in range(1, size):
+            children[parent[i]].append(i)
+
+        order = [0]
+        for u in order:
+            for v in children[u]:
+                order.append(v)
+
+        dp = [0] * size
+        for i in range(size - 1, -1, -1):
+            u = order[i]
+            if not children[u]:
+                dp[u] = score[u]
+                continue
+            total_sum = 0
+            min_child = math.inf
+            for v in children[u]:
+                total_sum += dp[v]
+                if dp[v] < min_child:
+                    min_child = dp[v]
+            if op[u] == 1:
+                dp[u] = score[u] + total_sum - min_child
+            else:
+                dp[u] = score[u] + total_sum - min(0, min_child)
+        return dp[0]
