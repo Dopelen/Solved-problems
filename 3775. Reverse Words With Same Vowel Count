@@ -1,0 +1,15 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+I felt like a real hardcore programmer!
+I remembered that `count` is faster than a hash-based lookup for short strings, 
+which allowed me to write a concise solution using a lambda
+never thought I’d live to see the day when that would actually seem appropriate!
+"""
+
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        s = s.split(' ')
+        border = s[0].count('a') + s[0].count('e') + s[0].count('i') + s[0].count('o') + s[0].count('u')
+        check = lambda x: x.count('a') + x.count('e') + x.count('i') + x.count('o') + x.count('u')
+        return ' '.join([s[0]] + [word[::-1] if check(word) == border else word for word in s[1:]])
