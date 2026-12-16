@@ -1,0 +1,24 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+A pleasant yet challenging task. 
+The coding itself is relatively straightforward, but arriving at a prefix - based solution turned out to be much harder than I had anticipated.
+"""
+
+class Solution:
+    def longestSubarray(self, nums: List[int]) -> int:
+        size = len(nums)
+        answer = 1 
+        prefix = 0
+        left = 0
+        while left < size:
+            right = left
+            while right + 1 < size and nums[right] <= nums[right + 1]:
+                right += 1
+            length = right - left + 1
+            answer = max(answer, min(size, length + 1))
+            if left > 0 and (prefix == 1 or length == 1 or nums[left - 2] <= nums[left] or nums[left - 1] <= nums[left + 1]):
+                answer = max(answer, prefix + length)
+            prefix = length
+            left = right + 1
+        return answer
