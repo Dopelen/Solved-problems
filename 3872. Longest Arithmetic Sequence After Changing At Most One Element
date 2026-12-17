@@ -1,0 +1,49 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+This can be solved using prefix and suffix arrays; 
+alternatively, one could try a greedy approach 
+storing segment coordinates, indices, and differences, and then merging them in pairs
+though the logic there is somewhat less clear.
+"""
+
+class Solution:
+    def longestArithmetic(self, nums: List[int]) -> int:
+        size = len(nums)
+        pre = [[1, 0] for _ in range(size)]
+        answer = 1
+
+        for i in range(1, size):
+            d = nums[i] - nums[i - 1]
+            if pre[i - 1][1] == d:
+                pre[i] = [pre[i - 1][0] + 1, d]
+            else:
+                pre[i] = [2, d]
+            answer = max(answer, pre[i][0])
+
+        if answer == size:
+            return size
+
+        answer += 1
+        suf = [[1, 0] for _ in range(size)]
+
+        for i in range(size - 2, -1, -1):
+            d = nums[i + 1] - nums[i]
+            if suf[i + 1][1] == d:
+                suf[i] = [suf[i + 1][0] + 1, d]
+            else:
+                suf[i] = [2, d]
+
+        for i in range(1, size - 1):
+            d = nums[i + 1] - nums[i - 1]
+            if d % 2 != 0:
+                continue
+            diff = d // 2
+            if pre[i - 1][1] == diff:
+                answer = max(answer, pre[i - 1][0] + 2)
+            if suf[i + 1][1] == diff:
+                answer = max(answer, suf[i + 1][0] + 2)
+            if pre[i - 1][1] == diff and suf[i + 1][1] == diff:
+                answer = max(answer, pre[i - 1][0] + suf[i + 1][0] + 1)
+
+        return answer
