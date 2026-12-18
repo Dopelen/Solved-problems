@@ -1,0 +1,20 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n ** 2) complexity by time and O(n ** 2).
+
+The code is short, but the solution is quite complex. I couldn't wrap my head around it.
+"""
+
+# https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/editorial/?envType=daily-question&envId=2026-12-18
+class Solution:
+    def minimumCost(self, nums: List[int], cost: List[int], k: int) -> int:
+        size = len(nums)
+        s = [0] * (size + 1)
+        c = [0] * (size + 1)
+        for i in range(size):
+            s[i + 1] = s[i] + nums[i]
+            c[i + 1] = c[i] + cost[i]
+
+        f = [0] * (size + 1)
+        for i in range(1, size + 1):
+            f[i] = min(f[j] + s[i] * (c[i] - c[j]) + k * (c[size] - c[j]) for j in range(i))
+        return f[size]
