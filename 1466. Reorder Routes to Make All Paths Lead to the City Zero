@@ -1,0 +1,27 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+The idea for the solution isn't very complicated, but I was a bit slow on the uptake.
+We traverse the graph starting from 0, and if a road isn't oriented toward 0, we reverse its direction.
+"""
+
+class Solution:
+    
+    def dfs(self, adj, visited, min_change, cur_city) -> None:
+        visited[cur_city] = True
+        for neighbour in adj[cur_city]:
+            if not visited[neighbour[0]]:
+                if neighbour[1] == 1:
+                    min_change[0] += 1
+                self.dfs(adj, visited, min_change, neighbour[0])
+
+    
+    def minReorder(self, n, connections) -> int:
+        adj = [[] for _ in range(n)]
+        for connection in connections:
+            adj[connection[0]].append((connection[1], 1))
+            adj[connection[1]].append((connection[0], -1))
+        visited = [False] * n
+        min_change = [0]
+        self.dfs(adj, visited, min_change, 0)
+        return min_change[0]
