@@ -1,0 +1,45 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n ** 2) complexity by time and O(n).
+
+I quickly whipped up a solution with O(n ** 2) complexity. 
+There’s also an O(n) approach using a monotonic stack.
+"""
+
+# O(n ** 2)
+class Solution:
+    def subArrayRanges(self, nums: List[int]) -> int:
+        size = len(nums)
+        answer = 0
+
+        for left in range(size):
+            min_val, max_val = math.inf, -math.inf
+            for right in range(left, size):
+                max_val = max(max_val, nums[right])
+                min_val = min(min_val, nums[right])
+                answer += max_val - min_val
+                
+        return answer
+
+
+# O(n)
+class Solution:
+    def subArrayRanges(self, nums: List[int]) -> int:
+        n, answer = len(nums), 0 
+        stack = []
+        
+        for right in range(n + 1):
+            while stack and (right == n or nums[stack[-1]] >= nums[right]):
+                mid = stack.pop()
+                left = -1 if not stack else stack[-1]
+                answer -= nums[mid] * (mid - left) * (right - mid)
+            stack.append(right)
+
+        stack.clear()
+        for right in range(n + 1):
+            while stack and (right == n or nums[stack[-1]] <= nums[right]):
+                mid = stack.pop()
+                left = -1 if not stack else stack[-1]
+                answer += nums[mid] * (mid - left) * (right - mid)
+            stack.append(right)
+        
+        return answer
