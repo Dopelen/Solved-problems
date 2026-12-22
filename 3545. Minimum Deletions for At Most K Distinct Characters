@@ -1,0 +1,9 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n * log(n)) complexity by time and O(n * log(n)).
+
+The task is simple, but I stumbled a bit while trying to get everything onto a single line.
+"""
+
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        return sum(f for _, f in sorted(Counter(s).items(), key=itemgetter(1), reverse=True)[k:])
