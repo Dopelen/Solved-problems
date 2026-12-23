@@ -1,0 +1,24 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+This is a pleasant problem in the sense that it’s clear what is being asked, and it’s even obvious how one might implement a brute-force approach 
+(though it wouldn’t be efficient enough in terms of time).
+
+Essentially, the task is to find the lengths of all possible substrings with the slight modification that, instead of the actual lengths, 
+we need to determine the number of unique characters in each substring.
+
+We can observe that a character should contribute to the total count only if it hasn’t appeared previously within the current substring.
+To handle this, we keep track of where each character last appeared and iterate from left to right, updating our result as we go.
+"""
+
+class Solution:
+    def appealSum(self, s: str) -> int:
+        
+        size = len(s)
+        last = [-1] * 26
+        answer = 0
+        for i in range(size):
+            c = ord(s[i]) - ord("a")
+            answer += (i - last[c]) * (size - i)
+            last[c] = i
+        return answer
