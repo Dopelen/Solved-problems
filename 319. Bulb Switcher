@@ -1,0 +1,12 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(1) complexity by time and O(1).
+
+Key point: lamp k is toggled at each step i that is a divisor of k. 
+In other words, the number of times a lamp is toggled is equal to the number of its divisors.
+A lamp ends up on if it has been toggled an odd number of times. 
+The number of divisors is odd only for perfect squares (because divisors typically come in pairs d and k/d and only when d = k/d does the pair collapse into a single element).
+"""
+
+class Solution:
+    def bulbSwitch(self, n: int) -> int:
+        return math.isqrt(n)
