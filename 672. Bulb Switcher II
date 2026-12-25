@@ -1,0 +1,25 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(1) complexity by time and O(1).
+
+We iterate through all 16 ways of choosing which buttons to press an odd number of times, 
+check whether each combination can be achieved within the given number of presses, 
+determine the resulting state of the first 3 lights,
+and count how many unique states are produced.
+"""
+
+class Solution:
+    def flipLights(self, n: int, presses: int) -> int:
+        seen = set()
+        for cand in itertools.product((0, 1), repeat = 4):
+            if sum(cand) % 2 == presses % 2 and sum(cand) <= presses:
+                A = []
+                for i in range(min(n, 3)):
+                    light = 1
+                    light ^= cand[0]
+                    light ^= cand[1] and i % 2
+                    light ^= cand[2] and i % 2 == 0
+                    light ^= cand[3] and i % 3 == 0
+                    A.append(light)
+                seen.add(tuple(A))
+
+        return len(seen)
