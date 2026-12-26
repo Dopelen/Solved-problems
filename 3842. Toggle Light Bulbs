@@ -1,0 +1,21 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n * log(n)) complexity by time and O(n * k).
+
+It can be solved in a single line. 
+While an O(n) solution is possible, it seems pretty straightforward as is.
+"""
+
+
+# O(n * log(n))
+class Solution:
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        return sorted([key for key, val in Counter(bulbs).items() if val % 2])
+
+
+# O(n)
+class Solution:
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        on = [False]*101
+        for b in bulbs:
+            on[b] = not on[b]
+        return [i for i, x in enumerate(on) if x]
