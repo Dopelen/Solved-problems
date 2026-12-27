@@ -1,0 +1,13 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(1) complexity by time and O(1).
+
+I can’t believe it - the match case actually came in handy!
+"""
+
+class Solution:
+    def trafficSignal(self, timer: int) -> str:
+        match timer:
+            case 0: return 'Green'
+            case 30: return "Orange"
+            case t if 30 < t <= 90: return 'Red'
+            case _ : return 'Invalid'
