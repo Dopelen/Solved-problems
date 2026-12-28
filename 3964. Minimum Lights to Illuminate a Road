@@ -1,0 +1,31 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+An enjoyable problem with some very unpleasant edge cases. Nevertheless, it is quite straightforward to implement and can be solved in linear time.
+"""
+
+class Solution:
+    def minLights(self, lights: list[int]) -> int:
+        stack = []
+        answer = 0
+        right_border = -1
+        for i, val in enumerate(lights):
+            if val == 0:
+                if right_border > i:
+                    continue
+                if stack and stack[-1][-1] == i - 1:
+                    stack[-1][-1] = i
+                else:
+                    stack.append([i, i])
+            else:
+                left_border = max(0, i - val)
+                right_border = max(right_border, min(len(lights), i + val + 1))
+                while stack and (stack[-1][0] >= left_border):
+                    stack.pop()
+                if stack and (stack[-1][-1] >= left_border):
+                    stack[-1][-1] = left_border - 1
+
+        for start, end in stack:
+            answer += (end - start + 3) // 3
+
+        return answer
