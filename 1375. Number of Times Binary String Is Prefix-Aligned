@@ -1,0 +1,20 @@
+"""You can see the description of the task using the code specified in the title on leetcode.
+ This program has O(n) complexity by time and O(n).
+
+We need to count the number of indices where all values ​​to the left are numbers ranging from 0 up to the current index.
+In other words, the length of the segment to the left must equal the value at the current index, and there must be no numbers present that are greater than that value.
+How can this be calculated efficiently?
+At each step, track the maximum value encountered within the segment and verify that this maximum is equal to the length of the segment!
+
+Give it a little thought, and the problem is solved!
+"""
+
+class Solution:
+    def numTimesAllBlue(self, flips: list[int]) -> int:
+        cur_max = -1
+        answer = 0
+
+        for i, e in enumerate(flips, start=1):
+            cur_max = max(cur_max, e)
+            answer += cur_max == i
+        return answer
