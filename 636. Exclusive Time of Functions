@@ -1,0 +1,32 @@
+#!/usr/bin/python
+
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(n) complexity by time and O(n) by space.
+
+Solved using a stack in linear time.
+I’m pleased with myself for arriving at the solution quite quickly.
+The only part where I got a bit stuck was adjusting the boundary when handling multiple consecutive starts, but I figured that out in the end, too.
+
+It turned out compact and clear.
+"""
+
+class Solution:
+    def exclusiveTime(self, n: int, logs: List[str]) -> List[int]:
+        answer = [0] * n
+        stack = []
+
+        for log in logs:
+            id_str, event, time_str = log.split(":")
+            id_int, time = int(id_str), int(time_str)
+
+            if event == "start":
+                if stack:
+                    answer[stack[-1][0]] += time - stack[-1][1] - 1
+                stack.append([id_int, time])
+            else:
+                answer[stack[-1][0]] += time - stack[-1][1] + 1
+                stack.pop()
+                if stack:
+                    stack[-1][1] = time
+
+        return answer
