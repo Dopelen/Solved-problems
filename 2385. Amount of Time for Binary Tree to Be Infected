@@ -1,0 +1,33 @@
+#!/usr/bin/python
+
+"""You can see the description of the task using the code specified in the title on leetcode.
+This program has O(n) complexity by time and O(n) by space.
+
+We can keep track of parent-child relationships (or the reverse), 
+or simply identify the starting node and its distance from the root; 
+based on this, we can calculate the number of steps to the farthest edge of the tree.
+"""
+
+class Solution:
+    def amountOfTime(self, root, start):
+        self.max_distance = 0
+
+        def traverse(node):
+            if node is None:
+                return 0
+
+            left_depth = traverse(node.left)
+            right_depth = traverse(node.right)
+
+            if node.val == start:
+                self.max_distance = max(left_depth, right_depth)
+                return -1
+            elif left_depth >= 0 and right_depth >= 0:
+                return max(left_depth, right_depth) + 1
+            else:
+                distance = abs(left_depth) + abs(right_depth)
+                self.max_distance = max(self.max_distance, distance)
+                return min(left_depth, right_depth) - 1
+
+        traverse(root)
+        return self.max_distance
